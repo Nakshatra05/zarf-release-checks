@@ -1,0 +1,4 @@
+* text=auto eol=lf
+multiple.intoto.jsonl -text
+scorecard_checksums.txt -text
+*.patch -text

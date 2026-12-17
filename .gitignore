@@ -1,0 +1,12 @@
+assets/
+__pycache__/
+.ruff_cache/
+*.exe
+*.key
+*.pub
+*.pem
+*.tar
+*.tar.gz
+*.tar.zst
+*.pyc
+.venv/

@@ -1,0 +1,21 @@
+diff --git a/src/config/lang/english.go b/src/config/lang/english.go
+--- a/src/config/lang/english.go
++++ b/src/config/lang/english.go
+@@ -465,5 +465,5 @@
+ 
+ 	CmdPackageVerifyShort   = "Verify the signature and integrity of a Zarf package"
+-	CmdPackageVerifyLong    = "Verify the cryptographic signature (if signed) and checksum integrity of a Zarf package. Returns exit code 0 if valid, non-zero if verification fails."
++	CmdPackageVerifyLong    = "Verify a Zarf package's signature and checksums. Unsigned packages fail verification. Returns exit code 0 on success and a non-zero exit code on failure."
+ 	CmdPackageVerifyExample = `
+ # Verify a signed local package tarball
+@@ -473,6 +473,8 @@
+ $ zarf package verify oci://ghcr.io/my-org/my-package:1.0.0 --key ./public-key.pub
+ 
+-# Verify an unsigned package (checksums only)
+-$ zarf package verify zarf-package-demo-amd64-1.0.0.tar.zst
++# Verify a keyless signature from the expected GitHub Actions workflow
++$ zarf package verify zarf-package-demo-amd64-1.0.0.tar.zst \
++    --certificate-identity "$IDENTITY" \
++    --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+ `
+ 	CmdPackageVerifyFlagKey                         = "Public key for signature verification"

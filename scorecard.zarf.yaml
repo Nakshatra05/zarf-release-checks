@@ -1,0 +1,15 @@
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: scorecard-transport
+  version: 5.7.0
+  uncompressed: true
+components:
+  - name: scorecard
+    files:
+      - source: scorecard_5.7.0_linux_amd64.tar.gz
+        destination: ./scorecard_5.7.0_linux_amd64.tar.gz
+      - source: scorecard_checksums.txt
+        destination: ./scorecard_checksums.txt
+      - source: multiple.intoto.jsonl
+        destination: ./multiple.intoto.jsonl
